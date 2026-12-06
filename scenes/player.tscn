@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://bia8l00q27d6i"]
 
+[ext_resource type="Script" uid="uid://scf4g6dl7w3p" path="res://scripts/player.gd" id="1_3vyb7"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8207"]
 
 [node name="Player" type="CharacterBody3D" unique_id=708708814]
+script = ExtResource("1_3vyb7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=85769527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
