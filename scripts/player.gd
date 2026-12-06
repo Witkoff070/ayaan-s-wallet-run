@@ -21,6 +21,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
+		if global_position.y < -5.0:
+			get_tree().reload_current_scene()
 		
 	var speed: float = sprint_speed if Input.is_action_pressed("sprint") else walk_speed
 	var input_dir: Vector2 = Input.get_vector("move_left" , "move_right", "move_forward" , "move_backward")

@@ -1,38 +1,72 @@
 [gd_scene format=3 uid="uid://i2upvhi53r2r"]
 
 [ext_resource type="PackedScene" uid="uid://bia8l00q27d6i" path="res://scenes/player.tscn" id="1_2venv"]
+[ext_resource type="Script" uid="uid://ctgvik8usq8tm" path="res://scripts/test_level.gd" id="1_tmr53"]
 [ext_resource type="PackedScene" uid="uid://rfs64l88d8db" path="res://scenes/horror_tree.tscn" id="2_j6w7d"]
 [ext_resource type="AudioStream" uid="uid://bio3ucxvoogtf" path="res://assets/horroratmosphere.mp3" id="2_paw1w"]
+[ext_resource type="PackedScene" uid="uid://c37d1xyc4772l" path="res://scenes/lost_wallet.tscn" id="3_x4b8f"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_u8207"]
-size = Vector3(31, 1.2, 31)
+size = Vector3(50.08487, 1.2, 37.381714)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u8207"]
 size = Vector3(31, 1.1, 31)
 
 [sub_resource type="Environment" id="Environment_5vxqc"]
 background_mode = 1
-background_color = Color(0.019607844, 0.02745098, 0.050980393, 1)
-ambient_light_source = 2
+background_color = Color(3.0637257e-05, 3.0637257e-05, 0, 1)
+ambient_light_source = 1
 ambient_light_energy = 0.14
-fog_enabled = true
+fog_light_color = Color(0.31764707, 0.34117648, 0.38431373, 1)
 fog_density = 0.0393
 
+[sub_resource type="BoxMesh" id="BoxMesh_oah8i"]
+size = Vector3(92.83031, 0.2, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_noxrt"]
+albedo_color = Color(0.015686275, 0.23921569, 0.07450981, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xlr80"]
+size = Vector3(40, 0.2, 40)
+
+[sub_resource type="SphereMesh" id="SphereMesh_u8207"]
+radius = 5.539
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oah8i"]
+albedo_color = Color(6.286, 5.579, 2.114, 1)
+emission_enabled = true
+emission = Color(12.644, 12.537, 14.358, 1)
+emission_energy_multiplier = 1.63
+
+[sub_resource type="BoxMesh" id="BoxMesh_fldgm"]
+size = Vector3(0.3, 0.52, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jhih7"]
+emission = Color(12.368, 12.94, 12.784, 1)
+emission_energy_multiplier = 1.21
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vxqc"]
+bg_color = Color(0.81960785, 0.023529412, 0.14509805, 1)
+
 [node name="Node3D" type="Node3D" unique_id=2051675029]
+script = ExtResource("1_tmr53")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1183718498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4531937, -0.1, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=15951758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.291296, 0, 3.190857)
 mesh = SubResource("BoxMesh_u8207")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=267831753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.211182, 0, 0)
 shape = SubResource("BoxShape3D_u8207")
 
 [node name="Player" parent="." unique_id=708708814 instance=ExtResource("1_2venv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3577, 2, 20.03905)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=451089553]
-light_energy = 0.175
+light_energy = 0.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=412375904]
 environment = SubResource("Environment_5vxqc")
@@ -40,132 +74,236 @@ environment = SubResource("Environment_5vxqc")
 [node name="trees" type="Node3D" parent="." unique_id=1095916349]
 
 [node name="horror tree" parent="trees" unique_id=1621668382 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 5.580478, 0.5, 0.043229103)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 17.452135, 0.5, -1.1056318)
 
 [node name="horror tree2" parent="trees" unique_id=951308582 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 2.7499413, -0.3219347, 1.2867899)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 14.621597, -0.3219347, 0.13792896)
 
 [node name="horror tree5" parent="trees" unique_id=532529681 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 7.116931, -0.16340494, 2.288134)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 18.988586, -0.16340494, 1.1392732)
 
 [node name="horror tree6" parent="trees" unique_id=1274505809 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 1.8769903, 0.5, 3.779831)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 13.748647, 0.5, 2.63097)
 
 [node name="horror tree3" parent="trees" unique_id=113175286 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 0.4678645, 0.7419143, 4.8996153)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 12.339521, 0.7419143, 3.7507544)
 
 [node name="horror tree38" parent="trees" unique_id=990760045 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 10.170647, 0.5, 5.198268)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 22.042303, 0.5, 4.049407)
 
 [node name="horror tree39" parent="trees" unique_id=972521779 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 7.3401093, -0.3219347, 6.4418287)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 36.253345, -0.3219347, 5.292968)
 
 [node name="horror tree40" parent="trees" unique_id=1761610882 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 11.707099, -0.16340494, 7.443173)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 23.578754, -0.16340494, 6.2943115)
 
 [node name="horror tree41" parent="trees" unique_id=1920488880 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 6.4671583, 0.5, 8.93487)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 18.338814, 0.5, 7.786009)
 
 [node name="horror tree42" parent="trees" unique_id=946240629 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 5.0580325, 0.7419143, 10.054654)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 16.92969, 0.7419143, 8.905793)
 
 [node name="horror tree4" parent="trees" unique_id=60825154 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 4.6596417, -0.8999953, 3.8234267)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 16.531298, -0.8999953, 2.6745658)
 
 [node name="horror tree7" parent="trees" unique_id=604931375 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -4.8829207, 0.5, 3.2785072)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 6.9887357, 0.5, 2.1296463)
 
 [node name="horror tree8" parent="trees" unique_id=101656713 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -7.7134576, -0.3219347, 4.522068)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 4.158199, -0.3219347, 3.373207)
 
 [node name="horror tree9" parent="trees" unique_id=1859915744 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -3.346468, -0.16340494, 5.5234118)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 8.525188, -0.16340494, 4.374551)
 
 [node name="horror tree10" parent="trees" unique_id=1635834469 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -8.586409, 0.5, 7.015109)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 3.2852478, 0.5, 5.866248)
 
 [node name="horror tree11" parent="trees" unique_id=659194092 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -9.995535, 0.7419143, 8.134893)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 1.8761215, 0.7419143, 6.9860325)
 
 [node name="horror tree12" parent="trees" unique_id=385189115 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -5.803757, -0.8999953, 7.0587053)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 6.067899, -0.8999953, 5.9098444)
 
 [node name="horror tree13" parent="trees" unique_id=422395085 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 5.580478, 0.5, -12.252322)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 17.452135, 0.5, -13.401183)
 
 [node name="horror tree25" parent="trees" unique_id=1293576621 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 11.466907, 0.5, 4.6835146)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 23.338562, 0.5, 3.5346537)
 
 [node name="horror tree26" parent="trees" unique_id=567016900 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 8.63637, -0.3219347, 5.9270754)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 20.508026, -0.3219347, 4.7782145)
 
 [node name="horror tree27" parent="trees" unique_id=384372861 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 13.003359, -0.16340494, 9.650291)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 24.875015, -0.16340494, 8.5014305)
 
 [node name="horror tree28" parent="trees" unique_id=1265758055 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 7.763418, 0.5, 11.141988)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 19.635075, 0.5, 9.993127)
 
 [node name="horror tree29" parent="trees" unique_id=1081287393 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 6.3542924, 0.7419143, 12.261772)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 18.225948, 0.7419143, 11.112911)
 
 [node name="horror tree30" parent="trees" unique_id=1771121212 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 10.546069, -0.8999953, 11.185583)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 33.140503, -0.8999953, 10.036722)
 
 [node name="horror tree31" parent="trees" unique_id=2028959710 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 1.0035071, 0.5, 10.640664)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 12.875164, 0.5, 9.491803)
 
 [node name="horror tree32" parent="trees" unique_id=707689722 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -1.8270297, -0.3219347, 11.884225)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 10.044626, -0.3219347, 10.735364)
 
 [node name="horror tree33" parent="trees" unique_id=1537560122 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 2.53996, -0.16340494, 12.885569)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 14.411616, -0.16340494, 11.736708)
 
 [node name="horror tree34" parent="trees" unique_id=1021133538 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -2.6999807, 0.5, 14.377266)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 9.171676, 0.5, 13.228405)
 
 [node name="horror tree35" parent="trees" unique_id=798964576 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -4.109107, 0.7419143, 15.49705)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 7.7625494, 0.7419143, 14.34819)
 
 [node name="horror tree36" parent="trees" unique_id=259577552 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 0.08267069, -0.8999953, 14.420862)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 11.954327, -0.8999953, 13.272001)
 
 [node name="horror tree37" parent="trees" unique_id=1062380517 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 11.466907, 0.5, -4.8901653)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 23.338562, 0.5, -6.0390263)
 
 [node name="horror tree14" parent="trees" unique_id=1997111520 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 2.7499413, -0.3219347, -8.28689)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 14.621597, -0.3219347, -9.435751)
 
 [node name="horror tree15" parent="trees" unique_id=1231580132 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 7.116931, -0.16340494, -7.285546)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 18.988586, -0.16340494, -8.434406)
 
 [node name="horror tree16" parent="trees" unique_id=1177526786 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 1.8769903, 0.5, -5.793849)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 13.748647, 0.5, -6.94271)
 
 [node name="horror tree17" parent="trees" unique_id=999583588 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 0.4678645, 0.7419143, -4.6740646)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 12.339521, 0.7419143, -5.8229256)
 
 [node name="horror tree18" parent="trees" unique_id=138700960 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 4.6596417, -0.8999953, -5.750253)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 16.531298, -0.8999953, -6.899114)
 
 [node name="horror tree19" parent="trees" unique_id=750801792 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -4.8829207, 0.5, -6.2951727)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 6.9887357, 0.5, -7.4440336)
 
 [node name="horror tree20" parent="trees" unique_id=1337754131 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -7.7134576, -0.3219347, -5.051612)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 4.158199, -0.3219347, -6.200473)
 
 [node name="horror tree21" parent="trees" unique_id=820111243 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -3.346468, -0.16340494, -4.050268)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 8.525188, -0.16340494, -5.199129)
 
 [node name="horror tree22" parent="trees" unique_id=1510688569 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -8.586409, 0.5, -2.5585709)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 3.2852478, 0.5, -3.7074318)
 
 [node name="horror tree23" parent="trees" unique_id=510866992 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -9.995535, 0.7419143, -1.4387865)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 1.8761215, 0.7419143, -2.5876474)
 
 [node name="horror tree24" parent="trees" unique_id=1572916247 instance=ExtResource("2_j6w7d")]
-transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, -5.803757, -0.8999953, -2.5149746)
+transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22294745, 6.067899, -0.8999953, -3.6638355)
+
+[node name="lost wallet" parent="trees" unique_id=1826903338 instance=ExtResource("3_x4b8f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.199335, 1.5, -17.130085)
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=720382549]
 stream = ExtResource("2_paw1w")
 volume_db = -6.567
 autoplay = true
+
+[node name="grass" type="StaticBody3D" parent="." unique_id=599743671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.493408, 0.54463863, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="grass" unique_id=548744703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.427963, 0, -0.6437607)
+mesh = SubResource("BoxMesh_oah8i")
+surface_material_override/0 = SubResource("StandardMaterial3D_noxrt")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="grass/MeshInstance3D" unique_id=740711557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5757141, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="grass/MeshInstance3D/StaticBody3D" unique_id=1032330055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.81305504)
+shape = SubResource("BoxShape3D_xlr80")
+
+[node name="moon" type="MeshInstance3D" parent="." unique_id=402477647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 45, -95)
+mesh = SubResource("SphereMesh_u8207")
+surface_material_override/0 = SubResource("StandardMaterial3D_oah8i")
+
+[node name="footsteps" type="Node3D" parent="." unique_id=2126278499]
+
+[node name="step 1" type="MeshInstance3D" parent="footsteps" unique_id=928341493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.978, 1, 15.071)
+mesh = SubResource("BoxMesh_fldgm")
+surface_material_override/0 = SubResource("StandardMaterial3D_jhih7")
+
+[node name="step 2" type="MeshInstance3D" parent="footsteps" unique_id=268387756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.420296, 1, 17.303913)
+mesh = SubResource("BoxMesh_fldgm")
+surface_material_override/0 = SubResource("StandardMaterial3D_jhih7")
+
+[node name="step 3" type="MeshInstance3D" parent="footsteps" unique_id=19589523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.467176, 1, 9.698563)
+mesh = SubResource("BoxMesh_fldgm")
+surface_material_override/0 = SubResource("StandardMaterial3D_jhih7")
+
+[node name="step 4" type="MeshInstance3D" parent="footsteps" unique_id=750764837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.908987, 1, 11.931326)
+mesh = SubResource("BoxMesh_fldgm")
+surface_material_override/0 = SubResource("StandardMaterial3D_jhih7")
+
+[node name="step 5" type="MeshInstance3D" parent="footsteps" unique_id=944048163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.560116, 1, 5.5819073)
+mesh = SubResource("BoxMesh_fldgm")
+surface_material_override/0 = SubResource("StandardMaterial3D_jhih7")
+
+[node name="step 6" type="MeshInstance3D" parent="footsteps" unique_id=989423141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.001926, 1, 7.8146706)
+mesh = SubResource("BoxMesh_fldgm")
+surface_material_override/0 = SubResource("StandardMaterial3D_jhih7")
+
+[node name="step 7" type="MeshInstance3D" parent="footsteps" unique_id=2049114913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.048807, 1, 0.20932007)
+mesh = SubResource("BoxMesh_fldgm")
+surface_material_override/0 = SubResource("StandardMaterial3D_jhih7")
+
+[node name="step 8" type="MeshInstance3D" parent="footsteps" unique_id=592226087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.490618, 1, 2.4420834)
+mesh = SubResource("BoxMesh_fldgm")
+surface_material_override/0 = SubResource("StandardMaterial3D_jhih7")
+
+[node name="step 10" type="MeshInstance3D" parent="footsteps" unique_id=1058767070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.490618, 1, -11.59888)
+mesh = SubResource("BoxMesh_fldgm")
+surface_material_override/0 = SubResource("StandardMaterial3D_jhih7")
+
+[node name="step 9" type="MeshInstance3D" parent="footsteps" unique_id=1434454464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.490618, 1, -2.2722178)
+mesh = SubResource("BoxMesh_fldgm")
+surface_material_override/0 = SubResource("StandardMaterial3D_jhih7")
+
+[node name="step 11" type="MeshInstance3D" parent="footsteps" unique_id=980603093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.68809, 1, -13.906159)
+mesh = SubResource("BoxMesh_fldgm")
+surface_material_override/0 = SubResource("StandardMaterial3D_jhih7")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=7747796]
+
+[node name="introl label" type="Label" parent="CanvasLayer" unique_id=779118665]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -268.0
+offset_top = -77.0
+offset_right = 268.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 22
+text = "Ayaan: OH, Aryan is gonna kill sue me if I forget my wallet today too...
+(Follow the footsteps.)"
+
+[node name="health bar" type="ProgressBar" parent="CanvasLayer" unique_id=2104488050]
+offset_left = 10.0
+offset_right = 230.0
+offset_bottom = 28.0
+theme_override_styles/background = SubResource("StyleBoxFlat_5vxqc")
+value = 100.0
