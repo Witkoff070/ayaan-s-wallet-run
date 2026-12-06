@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c37d1xyc4772l"]
+
+[ext_resource type="Script" uid="uid://c6ne0ium15q68" path="res://scripts/lost_wallet.gd" id="1_snjq7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_u8207"]
+size = Vector3(0.35, 0.08, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oah8i"]
+albedo_color = Color(0.2901961, 0.17254902, 0.09411765, 1)
+roughness = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u8207"]
+size = Vector3(0.8, 0.8, 0.8)
+
+[node name="lost wallet" type="Area3D" unique_id=1826903338]
+script = ExtResource("1_snjq7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1032456704]
+mesh = SubResource("BoxMesh_u8207")
+surface_material_override/0 = SubResource("StandardMaterial3D_oah8i")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=459534268]
+shape = SubResource("BoxShape3D_u8207")
