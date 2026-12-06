@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://i2upvhi53r2r"]
+
+[ext_resource type="PackedScene" uid="uid://bia8l00q27d6i" path="res://scenes/player.tscn" id="1_2venv"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_u8207"]
+size = Vector3(31, 1.2, 31)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u8207"]
+size = Vector3(31, 1.1, 31)
+
+[sub_resource type="Environment" id="Environment_5vxqc"]
+background_mode = 1
+background_color = Color(0.019607844, 0.02745098, 0.050980393, 1)
+ambient_light_source = 2
+ambient_light_energy = 0.14
+fog_enabled = true
+fog_density = 0.0393
+
+[node name="Node3D" type="Node3D" unique_id=2051675029]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1183718498]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=15951758]
+mesh = SubResource("BoxMesh_u8207")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=267831753]
+shape = SubResource("BoxShape3D_u8207")
+
+[node name="Player" parent="." unique_id=708708814 instance=ExtResource("1_2venv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=451089553]
+light_energy = 0.175
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=412375904]
+environment = SubResource("Environment_5vxqc")
