@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://rfs64l88d8db" path="res://scenes/horror_tree.tscn" id="2_j6w7d"]
 [ext_resource type="AudioStream" uid="uid://bio3ucxvoogtf" path="res://assets/horroratmosphere.mp3" id="2_paw1w"]
 [ext_resource type="PackedScene" uid="uid://c37d1xyc4772l" path="res://scenes/lost_wallet.tscn" id="3_x4b8f"]
+[ext_resource type="PackedScene" uid="uid://cwxnwcbe0cucc" path="res://scenes/enemy.tscn" id="6_qcd3b"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_u8207"]
 size = Vector3(50.08487, 1.2, 37.381714)
@@ -48,7 +49,16 @@ emission_energy_multiplier = 1.21
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vxqc"]
 bg_color = Color(0.81960785, 0.023529412, 0.14509805, 1)
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_u8207"]
+radius = 0.888
+height = 4.713
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8207"]
+radius = 0.888
+height = 4.713
+
 [node name="Node3D" type="Node3D" unique_id=2051675029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.862751, 0, 1.3804016)
 script = ExtResource("1_tmr53")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1183718498]
@@ -202,10 +212,11 @@ transform = Transform3D(-0.22294745, 0, 0.9748304, 0, 1, 0, -0.9748304, 0, -0.22
 [node name="lost wallet" parent="trees" unique_id=1826903338 instance=ExtResource("3_x4b8f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.199335, 1.5, -17.130085)
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=720382549]
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer" parent="." unique_id=932580103]
 stream = ExtResource("2_paw1w")
 volume_db = -6.567
 autoplay = true
+parameters/looping = true
 
 [node name="grass" type="StaticBody3D" parent="." unique_id=599743671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.493408, 0.54463863, 0)
@@ -286,7 +297,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_jhih7")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=7747796]
 
-[node name="introl label" type="Label" parent="CanvasLayer" unique_id=779118665]
+[node name="introlabel" type="Label" parent="CanvasLayer" unique_id=779118665]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -307,3 +318,55 @@ offset_right = 230.0
 offset_bottom = 28.0
 theme_override_styles/background = SubResource("StyleBoxFlat_5vxqc")
 value = 100.0
+
+[node name="WinPanel" type="Panel" parent="CanvasLayer" unique_id=1455840398]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WinLabel" type="Label" parent="CanvasLayer/WinPanel" unique_id=1793321]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.5
+offset_top = -11.5
+offset_right = 125.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Wallet recovered! Game finished"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/WinPanel" unique_id=1385255139]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -42.5
+offset_top = -39.0
+offset_right = 42.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 22
+text = "Restart"
+
+[node name="Enemy" parent="." unique_id=1693981874 instance=ExtResource("6_qcd3b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.902, 1, 1.0770001)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Enemy" unique_id=686276108]
+mesh = SubResource("CapsuleMesh_u8207")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Enemy" unique_id=1756573380]
+shape = SubResource("CapsuleShape3D_u8207")
+
+[connection signal="pressed" from="CanvasLayer/WinPanel/RestartButton" to="." method="_on_restart_button_pressed"]

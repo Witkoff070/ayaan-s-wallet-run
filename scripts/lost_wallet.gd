@@ -13,6 +13,8 @@ func _on_body_entered(body: Node3D) -> void:
 	if body.name == "Player" or body is CharacterBody3D:
 		print("Wallet found! Head back to the road/house!")
 		wallet_collected.emit()
+		get_tree().current_scene.get_node("CanvasLayer/WinPanel").visible = true
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		queue_free()
 		
 		
