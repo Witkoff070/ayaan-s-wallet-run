@@ -1,4 +1,5 @@
 extends CharacterBody3D
+var health: int = 100
 
 @export var walk_speed: float = 4.7
 @export var sprint_speed: float = 7.9
@@ -23,6 +24,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= gravity * delta
 		if global_position.y < -5.0:
 			get_tree().reload_current_scene()
+	
+	
 		
 	var speed: float = sprint_speed if Input.is_action_pressed("sprint") else walk_speed
 	var input_dir: Vector2 = Input.get_vector("move_left" , "move_right", "move_forward" , "move_backward")
@@ -33,6 +36,13 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, speed)
 		velocity.z = move_toward(velocity.z, 0.0, speed)
+
 	move_and_slide()
+func take_damage(amount: int) -> void:
+	health -= amount
+	print("Player health: ", health)
+	if health <= 0:
+		get_tree().reload_current_scene()
+		
 	
 		
