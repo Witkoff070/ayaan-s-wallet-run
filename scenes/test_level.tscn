@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://rfs64l88d8db" path="res://scenes/horror_tree.tscn" id="2_j6w7d"]
 [ext_resource type="AudioStream" uid="uid://bio3ucxvoogtf" path="res://assets/horroratmosphere.mp3" id="2_paw1w"]
 [ext_resource type="PackedScene" uid="uid://c37d1xyc4772l" path="res://scenes/lost_wallet.tscn" id="3_x4b8f"]
+[ext_resource type="PackedScene" uid="uid://drfs6y2u51x3c" path="res://scenes/ghost.tscn" id="6_qcd3b"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_u8207"]
 size = Vector3(50.08487, 1.2, 37.381714)
@@ -49,7 +50,7 @@ emission_energy_multiplier = 1.21
 bg_color = Color(0.81960785, 0.023529412, 0.14509805, 1)
 
 [node name="Node3D" type="Node3D" unique_id=2051675029 groups=["player"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7896385, 0, -4.9279265)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3891792, 0, -4.9279265)
 script = ExtResource("1_tmr53")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1183718498]
@@ -65,6 +66,9 @@ shape = SubResource("BoxShape3D_u8207")
 
 [node name="Player" parent="." unique_id=708708814 instance=ExtResource("1_2venv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3577, 2, 20.03905)
+walk_speed = 4.7
+sprint_speed = 7.9
+mouse_sensitivity = 0.003
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=451089553]
 light_energy = 0.0
@@ -303,7 +307,7 @@ theme_override_font_sizes/font_size = 22
 text = "Ayaan: OH, Aryan is gonna kill sue me if I forget my wallet today too...
 (Follow the footsteps.)"
 
-[node name="health bar" type="ProgressBar" parent="CanvasLayer" unique_id=2104488050]
+[node name="health_bar" type="ProgressBar" parent="CanvasLayer" unique_id=2104488050 groups=["health_bar", "player"]]
 offset_left = 10.0
 offset_right = 230.0
 offset_bottom = 28.0
@@ -350,5 +354,8 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 22
 text = "Restart"
+
+[node name="ghost" parent="." unique_id=1655428383 instance=ExtResource("6_qcd3b")]
+transform = Transform3D(0.94900507, 0, -0.3152608, 0, 1, 0, 0.3152608, 0, 0.94900507, 25.140356, 0, -2.222351)
 
 [connection signal="pressed" from="CanvasLayer/WinPanel/RestartButton" to="." method="_on_restart_button_pressed"]

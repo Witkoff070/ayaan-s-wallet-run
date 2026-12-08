@@ -1,3 +1,26 @@
 [gd_scene format=3 uid="uid://drfs6y2u51x3c"]
 
+[ext_resource type="Script" uid="uid://csep2ht5u0ctg" path="res://scripts/ghost.gd" id="1_l5lq6"]
+[ext_resource type="PackedScene" uid="uid://10hlhlx66sva" path="res://assets/ghost.glb" id="2_bbnym"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_u8207"]
+radius = 12.082
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fldgm"]
+radius = 2.605
+
 [node name="ghost" type="CharacterBody3D" unique_id=1655428383]
+script = ExtResource("1_l5lq6")
+move_speed = 3.0
+
+[node name="ghost" parent="." unique_id=792158327 instance=ExtResource("2_bbnym")]
+transform = Transform3D(-0.64354056, 0, 0.76541203, 0, 1, 0, -0.76541203, 0, -0.64354056, 0.34893322, 0.28462505, -1.3094354)
+
+[node name="attackzone" type="Area3D" parent="." unique_id=1667033719]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="attackzone" unique_id=650114770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33725166, 0, 0)
+shape = SubResource("SphereShape3D_u8207")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=147295309]
+shape = SubResource("SphereShape3D_fldgm")

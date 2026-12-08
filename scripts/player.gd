@@ -7,8 +7,12 @@ var health: int = 100
 @onready var head: Node3D = $Head 
 @onready var flashlight: SpotLight3D = $Head/Camera3D/SpotLight3D
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var health_bar: ProgressBar
 func _ready() -> void:
+	health_bar = get_tree().get_first_node_in_group("health_bar")
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	health_bar.max_value = health
+	health_bar.value = health
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
@@ -40,6 +44,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 func take_damage(amount: int) -> void:
 	health -= amount
+	health_bar.value = health
 	print("Player health: ", health)
 	if health <= 0:
 		get_tree().reload_current_scene()
