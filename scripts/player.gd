@@ -11,8 +11,12 @@ var health_bar: ProgressBar
 func _ready() -> void:
 	health_bar = get_tree().get_first_node_in_group("health_bar")
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	health_bar.max_value = health
-	health_bar.value = health
+	print("bar found: ", health_bar)
+	if health_bar != null:
+		health_bar.max_value = health
+		health_bar.value = health
+		health_bar.max_value = health
+		health_bar.value = health
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:

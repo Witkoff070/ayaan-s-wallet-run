@@ -6,9 +6,6 @@
 
 [node name="Player" type="CharacterBody3D" unique_id=708708814 groups=["player"]]
 script = ExtResource("1_3vyb7")
-walk_speed = null
-sprint_speed = null
-mouse_sensitivity = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=85769527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
